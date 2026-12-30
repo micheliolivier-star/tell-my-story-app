@@ -106,7 +106,7 @@ textarea{width:100%;font:18px/1.5 Figtree,"Noto Sans Arabic",system-ui,sans-seri
   <button id="mic" class="main" hidden>Répondre à voix haute</button>
   <label for="ans" class="vh">Votre réponse</label><textarea id="ans" dir="auto" rows="5" placeholder="Écrivez ou dictez votre réponse"></textarea>
   <div id="recBox"><button id="recB" style="margin-top:12px">Enregistrer ma voix</button><p class="hint" id="recH">Votre voix sera gardée sur cet appareil et servira dans les films.</p><div id="recPlay" class="row" hidden><audio id="recA" controls style="flex:1 1 220px;max-width:100%"></audio><button id="recX">Effacer l'enregistrement</button></div></div><p class="hint" id="micHint">Pour parler plutôt qu'écrire, touchez le micro de votre clavier.</p>
-  <div class="row"><button class="main" id="send">Répondre</button><button id="skip">Autre question</button><button id="hear" hidden>Écouter la question</button></div>
+  <div class="row"><button class="main" id="send">Répondre</button><button id="skip">Autre question</button></div>
   <div class="row"><button id="fini">J'ai terminé, retour à l'album</button></div><p class="hint">Vous pourrez revenir compléter cette photo quand vous voulez.</p>
   <div class="row" id="finish" hidden><button id="write">Écrire l'histoire</button><span class="hint" style="margin:0">Quand vous avez tout dit.</span></div>
   <p class="hint" id="tErr" role="alert"></p>
@@ -170,7 +170,7 @@ h3{font:400 24px "DM Serif Display",Amiri,Georgia,serif;margin:28px 0 4px}.add{d
  <div id="bSaga" class="panel" style="margin:26px 0" hidden><h2>L'histoire du groupe d'amis</h2><p id="bIntro" style="margin-top:10px">L'IA peut réunir vos récits en une seule histoire d'amitié, à lire ou à écouter.</p><div id="bText" dir="auto" style="white-space:pre-wrap;font-size:19px;max-width:65ch;margin-top:12px"></div><p id="bVieux" style="font-weight:600;margin-top:12px" hidden>Un récit a changé depuis cette histoire. Relisez-la, corrigez-la ou réécrivez-la.</p><div id="bEdit" hidden><label for="bArea">L'histoire du groupe d'amis</label><textarea id="bArea" dir="auto" rows="12"></textarea></div><div class="row"><button class="main" id="bPlay" hidden>Écouter l'histoire</button><button id="bWrite">Écrire l'histoire</button><button id="bFix" hidden>Corriger le texte</button></div><p class="hint" id="bMsg2" role="status"></p></div>
  <div id="barP" hidden><h2 style="margin-top:36px">Le poster du bar</h2><p style="margin-top:10px">Un fichier PDF au format A1 (84,1 × 59,4 cm), prêt à confier à un imprimeur.</p><div class="field"><label for="bTitre">Titre du poster du bar</label><input type="text" id="bTitre" dir="auto" maxlength="60"></div><div class="row" style="margin-top:14px"><button class="main" id="bbPoster">Télécharger le poster</button><span class="small" id="bPMsg" role="status"></span></div></div>
 </section>
-<section id="pers" hidden><div class="panel"><h2 id="nH"></h2><div class="row"><button class="main" id="nFilm">Voir son film</button></div><div id="faces"></div><p class="hint" id="nF"></p><button id="nPortrait" type="button">Choisir un portrait dans cet album</button><div id="nNomSuggestion" hidden><p id="nNomHint" class="hint"></p><button id="nUseSurname" type="button"></button></div>
+<section id="pers" hidden><div class="panel"><button id="nBackTop" type="button">Retour</button><h2 id="nH"></h2><div class="row"><button class="main" id="nFilm">Voir son film</button></div><div id="faces"></div><p class="hint" id="nF"></p><button id="nPortrait" type="button">Choisir un portrait dans cet album</button><div id="nNomSuggestion" hidden><p id="nNomHint" class="hint"></p><button id="nUseSurname" type="button"></button></div>
  <label for="nNom">Prénom et nom</label><input type="text" id="nNom" dir="auto">
  <div class="two"><div><label for="nBorn">Année de naissance</label><input type="text" id="nBorn"></div><div><label for="nDead">Année de décès</label><input type="text" id="nDead"></div>
 </div>
@@ -178,7 +178,7 @@ h3{font:400 24px "DM Serif Display",Amiri,Georgia,serif;margin:28px 0 4px}.add{d
  <button id="nIa" style="margin-top:22px">Demander les liens à l'IA</button>
  <div id="nAmi" hidden><h3 id="nAmiH"></h3><div id="nAmiL"></div><div class="add" id="nAmiP"><select id="aAmi" aria-label="Choisir une personne"></select><button id="bAmi">Ajouter</button></div></div><div id="nCoB" hidden><label for="nCo">Comment vous êtes-vous connus ? (facultatif)</label><textarea id="nCo" dir="auto" rows="2" maxlength="600"></textarea></div>
  <div id="nFam"><h3>Parents</h3><div id="nPar"></div><div class="add"><select id="aPar" aria-label="Parent à ajouter"></select><select id="aParT" aria-label="Lien avec ce parent"><option value="naissance">De naissance</option><option value="adoption">Par adoption</option><option value="accueil">Famille d'accueil</option></select><button id="bPar">Ajouter</button></div>
- <h3>Unions</h3><div id="nUni"></div><div class="add"><select id="aUni" aria-label="Conjoint à ajouter"></select><button id="bUni">Ajouter une union</button></div>
+ <h3>Unions</h3><div id="nUni"></div><label for="aUni">Ajouter un conjoint existant</label><select id="aUni" aria-label="Ajouter un conjoint existant"></select><div class="field"><label for="newUni">Nom du nouveau conjoint</label><input id="newUni" dir="auto" maxlength="120"><button id="bUni" type="button">Créer et ajouter le conjoint</button></div>
  <h3>Enfants</h3><div id="nKid"></div><div class="add"><select id="aKid" aria-label="Enfant à ajouter"></select><select id="aKidT" aria-label="Lien avec cet enfant"><option value="naissance">De naissance</option><option value="adoption">Par adoption</option><option value="accueil">Accueilli</option></select><button id="bKid">Ajouter</button></div></div>
  <p class="hint" id="nErr" role="alert"></p><div id="nSt"></div>
  <div class="row"><button class="main" id="nBack">Retour à l'arbre</button><button id="nVers"></button><button id="nSans" hidden>Enlever du bar</button><button id="nDel">Retirer de l'arbre</button></div></div></section>
@@ -957,7 +957,7 @@ const TR={
 "à compléter":["to be completed", "nog in te vullen", "por completar", "noch auszufüllen", "يُستكمل لاحقاً"],
 "Adresse :":["Address:", "Adres:", "Dirección:", "Adresse:", "العنوان:"],
 "E-mail de contact :":["Contact email:", "E-mailadres voor contact:", "Correo de contacto:", "Kontakt-E-Mail:", "البريد الإلكتروني للتواصل:"],
-"J'accepte et je continue":["I accept and continue", "Ik ga akkoord en ga verder", "Acepto y continúo", "Ich stimme zu und mache weiter", "أوافق وأتابع"]};
+"J'accepte et je continue":["I accept and continue", "Ik ga akkoord en ga verder", "Acepto y continúo", "Ich stimme zu und mache weiter", "أوافق وأتابع"],"Ajouter un conjoint existant":["Add an existing partner", "Een bestaande partner toevoegen", "Añadir pareja existente", "Vorhandenen Partner hinzufügen", "إضافة شريك موجود"],"Nom du nouveau conjoint":["New partner’s name", "Naam van nieuwe partner", "Nombre de la nueva pareja", "Name des neuen Partners", "اسم الشريك الجديد"],"Créer et ajouter le conjoint":["Create and add partner", "Partner aanmaken en toevoegen", "Crear y añadir pareja", "Partner erstellen und hinzufügen", "إنشاء الشريك وإضافته"],"Voix enregistrée. Transcription indisponible : vous pouvez compléter le texte plus tard.":["Voice saved. Transcription unavailable: you can add text later.", "Stem bewaard. Transcriptie niet beschikbaar: voeg later tekst toe.", "Voz guardada. Transcripción no disponible: puede añadir texto más tarde.", "Stimme gespeichert. Transkription nicht verfügbar: Text später ergänzen.", "تم حفظ الصوت. النسخ غير متاح: يمكنك إضافة النص لاحقًا."],"Transcription à compléter (facultatif)":["Transcript to complete (optional)", "Transcriptie aanvullen (optioneel)", "Completar transcripción (opcional)", "Transkription ergänzen (optional)", "استكمال النسخ (اختياري)"],"Enregistrement vocal":["Voice recording", "Spraakopname", "Grabación de voz", "Sprachaufnahme", "تسجيل صوتي"],"Transcription locale automatique":["Automatic on-device transcription", "Automatische lokale transcriptie", "Transcripción automática local", "Automatische lokale Transkription", "نسخ تلقائي على الجهاز"]};
 const arabe=t=>/[\u0600-\u06ff]/.test(t);
 const LG={fr:'français',en:'anglais',nl:'néerlandais',es:'espagnol',de:'allemand',ar:'arabe'},RANG=['en','nl','es','de','ar'];let lang='fr',orig=false,sansLg=false;
 const tx=(k,...v)=>{const t=lang==='fr'?k:TR[k]?.[RANG.indexOf(lang)]??k;return v.length?t.replace(/\{(\d)\}/g,(_,i)=>v[i]):t};
@@ -1010,6 +1010,7 @@ const photoEtat=p=>p.look==='loading'?tx('Chargement de la photo…'):p.look==='
 function relitPhoto(p){if(local[p.id]||p.asset||(!LOCAL&&!p.dev)||p.look==='loading'||p.look==='missing')return Promise.resolve();p.look='loading';return dGet(p.id).then(b=>{p.look=b?'ready':'missing';if(b&&!p.gone){local[p.id]=URL.createObjectURL(b);if(LOCAL&&!p.dev){p.dev=true;save(p)}}}).catch(()=>{p.look='error'}).finally(()=>{if(own.get(p)===alb&&!p.gone){refresh();if(p===cur&&view==='talk')$('tImg').src=src(p);if(p===cur&&view==='story')$('sImg').src=src(p);if(p===tagP&&view==='tag')$('gImg').src=src(p)}})}
 
 function show(v){
+  if(LOCAL&&!APP&&v!=='albums'&&history.state?.base)try{history.pushState({tms:true},'')}catch(e){}
   if(listening)dict?.stop().catch(()=>{});
   recStop();if(v!=='film')filmStop();tts?.stop?.();view=v;if(v!=='album')tri=false;barre();for(const s of['album','talk','story','fam','tag','pers','albums','gere','cond','impr','film','choix','plus','conf','bar'])$(s).hidden=s!==v;
   $('navAlbum').toggleAttribute('aria-current',false);$('navFam').toggleAttribute('aria-current',false);$('navBar').toggleAttribute('aria-current',false);$('navAll').toggleAttribute('aria-current',false);$('navPr').toggleAttribute('aria-current',false);if(v==='impr')$('navPr').setAttribute('aria-current','page');
@@ -1035,7 +1036,7 @@ const canon=v=>v&&typeof v==='object'?Array.isArray(v)?'['+v.map(canon)+']':'{'+
 class Photo{constructor(o){Object.assign(this,{asset:null,dev:false,hors:false,turns:[],qs:{},story:null,corr:{}},o)}get q(){return this.qs[me()]||''}set q(v){this.qs[me()]=v;this.qs[me()+':lg']=lang}get ql(){return this.qs[me()+':lg']||'fr'}}
 const byKey=(l)=>Object.fromEntries(l.map(({id,...x})=>[id,x])),unKey=m=>Object.entries(m||{}).filter(([,v])=>v&&!v.x).map(([id,v])=>({...v,id}));
 const enc={photos:p=>copy({id:p.id,asset:p.asset,dev:!!p.dev,hors:!!p.hors,created:p.created,rep:byKey(p.turns),qs:p.qs,story:p.story,...(Object.keys(p.corr||{}).length?{corr:p.corr}:{})}),people:({faces,...p})=>copy({...p,vis:byKey(faces)}),unions:u=>copy(u),conflits:c=>copy(c)};
-const dec={photos:d=>({id:d.id,asset:d.asset||null,dev:!!d.dev,hors:!!d.hors,created:d.created||0,turns:unKey(d.rep).filter(t=>t.a).sort((a,b)=>(a.t||0)-(b.t||0)),qs:d.qs||{},corr:d.corr||{},story:d.story?.histoire!==undefined&&d.story?{titre:'',legende:'',...d.story,personnes:d.story.personnes||[]}:null}),
+const dec={photos:d=>({id:d.id,asset:d.asset||null,dev:!!d.dev,hors:!!d.hors,created:d.created||0,turns:unKey(d.rep).filter(t=>t.a||t.v).sort((a,b)=>(a.t||0)-(b.t||0)),qs:d.qs||{},corr:d.corr||{},story:d.story?.histoire!==undefined&&d.story?{titre:'',legende:'',...d.story,personnes:d.story.personnes||[]}:null}),
   people:({vis,...d})=>({...mk(''),...d,parents:d.parents||[],faces:unKey(vis)}),unions:d=>({...mkU('',''),...d}),conflits:d=>({x:null,arch:null,props:{},...d})};
 const MAPS=['rep','vis','qs','story','props','corr'],isMap=(k,a,b)=>MAPS.includes(k)&&a&&b&&typeof a==='object'&&typeof b==='object';
 function diff(L,B){const o={};for(const k in L){if(eq(L[k],B[k]))continue;if(isMap(k,L[k],B[k])){const m={};for(const i in L[k])if(!eq(L[k][i],B[k][i]))m[i]=L[k][i];for(const i in B[k])if(!(i in L[k])&&!B[k][i]?.x)m[i]=k==='rep'||k==='vis'?{x:1}:null;if(Object.keys(m).length)o[k]=m}else o[k]=L[k]}return o}
@@ -1146,8 +1147,8 @@ function ecrisT(p,t,sup){
 // Corrige une réponse : seul son auteur le peut, et l'ancienne version est gardée
 const lie=t=>conflits.some(c=>!c.x&&(c.a.turn===t.id||c.b.turn===t.id));
 function modifie(p,t,a){a=a.trim();if(narr(t)!==me()||a===t.a)return false;
-  if(!a){if(lie(t)){note(tx('Ce récit est lié à un désaccord : vous pouvez le modifier, mais pas l\'effacer.'));return false}if(t.v)dDel('v-'+t.id);p.turns.splice(p.turns.indexOf(t),1);ecrisT(p,t,true);return true}
-  const av=t.a;if(several()){t.hist=[...(t.hist||[]),{a:t.a,t:t.m||t.t||0}];while(t.hist.length>2&&JSON.stringify(t.hist).length>120000)t.hist.splice(1,1);t.m=Date.now()}t.a=a;ecrisT(p,t);suisT(p,t,av);return true}
+  if(!a&&t.v){t.a='';ecrisT(p,t);return true}if(!a){if(lie(t)){note(tx('Ce récit est lié à un désaccord : vous pouvez le modifier, mais pas l\'effacer.'));return false}if(t.v)dDel('v-'+t.id);p.turns.splice(p.turns.indexOf(t),1);ecrisT(p,t,true);return true}
+  const av=t.a;if(several()){t.hist=[...(t.hist||[]),{a:t.a,t:t.m||t.t||0}];while(t.hist.length>2&&JSON.stringify(t.hist).length>120000)t.hist.splice(1,1);t.m=Date.now()}t.a=a;ecrisT(p,t);if(LOCAL&&p.story?.titre===tx('Enregistrement vocal')&&!p.story.histoire){const r=brut(p);p.story={...r,lg:lang,t:Date.now()};save(p)}suisT(p,t,av);return true}
 // Lit un album entier, récits et accords compris
 async function lis(a){
   const D=await readAll(root(a));if(!prot(a))return D;const s=await db.collection('recits').get();if(s.metadata?.fromCache)throw Error('cache');const M={};
@@ -1326,7 +1327,7 @@ function openTalk(p,draft){
 }
 function drawTurns(){
   const autres=prot(alb)&&items.some(p=>p.turns.some(t=>narr(t)!==me()));$('finish').hidden=!cur.turns.length||!!seulAuteur(cur);
-  $('turns').innerHTML=cur.turns.map((t,i)=>`<div><b>${esc(t.q)}</b>${several()?`<span class="hint">${esc(nomDe(narr(t)))}</span>`:''}${narr(t)===me()?`<label class="vh" for="t${i}">${tx('Réponse, modifiable')}</label><textarea dir="auto" id="t${i}" data-i="${i}" rows="2">${esc(t.a)}</textarea>`:`<p class="cita" dir="auto">${esc(t.a)}</p>`}${t.hist?.length?`<details><summary>${tx('Versions précédentes ({0})',t.hist.length)}</summary>${[...t.hist].reverse().map(h=>`<p class="hint">${esc(tx('{0}, le {1}',nomDe(narr(t)),quand(h.t)))}</p><p dir="auto" class="cita">${esc(h.a)}</p>`).join('')}</details>`:''}${voixBtn(t)}${autres&&uid&&narr(t)===me()?`<button data-co="${esc(t.id)}" style="margin-top:6px">${tx('Signaler une contradiction')}</button>`:''}</div>`).reverse().join('');
+  $('turns').innerHTML=cur.turns.map((t,i)=>`<div><b>${esc(t.q)}</b>${several()?`<span class="hint">${esc(nomDe(narr(t)))}</span>`:''}${narr(t)===me()?`<label class="vh" for="t${i}">${tx('Réponse, modifiable')}</label><textarea dir="auto" id="t${i}" data-i="${i}" rows="2" placeholder="${esc(t.v&&!t.a?tx('Transcription à compléter (facultatif)'):'')}">${esc(t.a)}</textarea>`:`<p class="cita" dir="auto">${esc(t.a)}</p>`}${t.hist?.length?`<details><summary>${tx('Versions précédentes ({0})',t.hist.length)}</summary>${[...t.hist].reverse().map(h=>`<p class="hint">${esc(tx('{0}, le {1}',nomDe(narr(t)),quand(h.t)))}</p><p dir="auto" class="cita">${esc(h.a)}</p>`).join('')}</details>`:''}${voixBtn(t)}${autres&&uid&&narr(t)===me()?`<button data-co="${esc(t.id)}" style="margin-top:6px">${tx('Signaler une contradiction')}</button>`:''}</div>`).reverse().join('');
 }
 async function next(avoid){
   const p=cur;if(jobs.has(p.id)){$('q').textContent=tx('Je réfléchis à la suite…');return}if(LOCAL){const u=p.turns.map(t=>t.q).concat(avoid||[]);$('tErr').textContent='';p.q=FALL.map(x=>tx(x)).find(x=>!u.includes(x))||tx("Que voulez-vous ajouter d'autre ?");save(p);$('q').textContent=p.q;return}job(p,true);$('tErr').textContent='';$('q').textContent=p.turns.length?tx("Je réfléchis à la suite…"):(own.get(p)||alb).ia?tx("Je regarde la photo…"):tx("Je prépare une question…");let q;
@@ -1340,16 +1341,16 @@ ${hist(p)}`,p)).trim();if(!q)throw 0;
   }catch(e){const used=p.turns.map(t=>t.q).concat(avoid||[]);q=FALL.map(x=>tx(x)).find(x=>!used.includes(x))||tx("Que voulez-vous ajouter d'autre ?");if(cur===p)$('tErr').textContent=e?.code==='rate_limited'?tx("L'IA est très sollicitée : voici une question toute prête en attendant."):tx("L'IA n'a pas répondu : voici une question toute prête.")}
   p.q=q;save(p);job(p,false);if(cur===p&&view==='talk')$('q').textContent=q;
 }
-async function take(){
+let taking=false;async function take(){if(taking)return null;taking=true;try{
   if(listening)try{await dict.stop()}catch(e){}
   await recStop();
   if(prot(alb)&&!uid){$('tErr').textContent=tx("Votre compte n'est pas identifié ici : vous pouvez lire l'album, mais pas y ajouter de récit.");return null}
-  const a=$('ans').value.trim();if(!a){if(clip){$('tErr').textContent=tx("Écrivez ou dictez aussi quelques mots : l'IA ne peut pas écouter l'enregistrement.");$('ans').focus();return null}return false}
+  const a=$('ans').value.trim();if(!a&&!clip)return false;
   if(needName()&&!setName()){$('tErr').textContent=tx('Écrivez d\'abord votre prénom : il indiquera qui raconte.');$('meNom').focus();return null}
-  const T={id:newId(),q:cur.q,a,n:me(),t:Date.now()};if(clip?.p===cur&&await gardeVoix(T.id,clip.b))T.v=clip.d;setClip(null);cur.turns.push(T);cur.q='';$('ans').value=base='';drawTurns();if(prot(alb))ecrisT(cur,T);save(cur);return true;
-}
+  const T={id:newId(),q:cur.q,a,n:me(),t:Date.now()};if(clip?.p===cur){if(!await gardeVoix(T.id,clip.b))return null;T.v=clip.d}cur.turns.push(T);cur.q='';$('ans').value=base='';drawTurns();if(prot(alb))await ecrisT(cur,T);await save(cur);setClip(null);if(!a&&T.v)note(tx('Voix enregistrée. Transcription indisponible : vous pouvez compléter le texte plus tard.'));return true;
+}finally{taking=false}}
 $('send').onclick=async()=>{if(busy())return;if(await take())next();else if($('ans').value.trim()==='')$('ans').focus()};
-$('fini').onclick=async()=>{const p=cur;if($('ans').value.trim()||clip||rec){if(!p.q)p.q=tx("Que voulez-vous ajouter d'autre ?");if(await take()===null||cur!==p)return}show('album')};
+$('fini').onclick=async()=>{const p=cur;if($('ans').value.trim()||clip||rec){if(!p.q)p.q=tx("Que voulez-vous ajouter d'autre ?");if(await take()===null||cur!==p)return}if(LOCAL&&p.turns.length&&!p.story){const r=brut(p);p.story={...r,titre:r.histoire?r.titre:tx('Enregistrement vocal'),lg:lang,t:Date.now()};await save(p)}show('album')};
 $('sAlb').onclick=()=>show('album');
 $('skip').onclick=()=>{if(!busy())next(cur.q)};
 $('turns').onchange=e=>{const t=cur.turns[e.target.dataset.i];if(t){const n=cur.turns.length;modifie(cur,t,e.target.value);if(cur.turns.length!==n)drawTurns();else e.target.value=t.a}};
@@ -1407,12 +1408,12 @@ const locale={v:null,off:null,async voice(g){const f=()=>speechSynthesis.getVoic
   stop(){this.off?.();this.off=null;speechSynthesis.cancel()}};
 const speak=async(lines,b,label,g)=>{if(b.dataset.on){tts.stop();return false}b.dataset.on=1;b.textContent=tx('Arrêter');let ok=true;try{await tts.speak(lines,{language:g||lang})}catch(e){ok=false;if(e?.code==='not_granted'&&tts!==locale&&self.speechSynthesis){tts=locale;note(tx('Touchez encore le bouton pour utiliser la voix de votre appareil.'))}else if(['no_voice','not_granted','unavailable','capability_disabled'].includes(e?.code))note(tx("La lecture à voix haute n'est pas disponible ici. Essayez dans l'application Claude ou dans Chrome."));else if(e?.code==='rate_limited')note(tx('Trop de lectures à la suite. Réessayez dans un instant.'))}delete b.dataset.on;b.textContent=label;return ok};
 const para=t=>t.split(/\n+/).flatMap(x=>x.match(/[\s\S]{1,1800}(?:\s|$)/g)||[]).filter(x=>x.trim()).map(text=>({text}));
-$('hear').onclick=()=>speak([{text:$('q').textContent}],$('hear'),tx('Écouter la question'));
+
 const playStory=()=>{const s=vu(cur);return speak([{text:s.titre+'.'},...para(s.histoire+avecC(cur))],$('play'),tx("Écouter l'histoire"),s.lg||'fr')};
 $('play').onclick=playStory;
 $('playAll').onclick=async()=>{const A=alb,L=items.filter(p=>p.story&&!p.hors).sort((a,b)=>a.created-b.created);for(const p of L){if(alb!==A||p.gone)return;openStory(p);if(!await playStory())return;await new Promise(r=>setTimeout(r,700));if(view!=='story'||cur!==p)return}show('album')};
 $('gPlay').onclick=()=>speak(para(recitVu(alb)+avecF(alb,items.flatMap(i=>i.turns))),$('gPlay'),tx("Écouter l'histoire"),recitVu(alb)===alb.recit.texte?alb.recit.lg||'fr':lang);
-const voix=()=>{$('hear').hidden=$('play').hidden=!tts;const q=items.some(p=>p.story&&!p.hors),film=items.some(p=>p.story&&!p.hors&&src(p));$('filmAll').hidden=$('playAll').hidden=false;$('filmAll').disabled=!film;$('playAll').disabled=!tts||!q;$('filmAll').textContent=tx("Voir le film de l'album");$('playAll').textContent=tx("Écouter tout l'album");$('filmHint').textContent=tx(film?"Film numérique gratuit.":"Ajoutez et racontez une photo disponible dans cet album pour créer le film.");$('listenHint').textContent=!q?tx("Racontez une photo pour écouter votre album."):!tts?tx("La lecture vocale locale n’est pas disponible sur cet appareil."):"";$('gPlay').hidden=!tts||!alb.recit?.texte||!$('gEdit').hidden};
+const voix=()=>{$('play').hidden=!tts;const q=items.some(p=>p.story&&!p.hors),film=items.some(p=>p.story&&!p.hors&&src(p));$('filmAll').hidden=$('playAll').hidden=false;$('filmAll').disabled=!film;$('playAll').disabled=!tts||!q;$('filmAll').textContent=tx("Voir le film de l'album");$('playAll').textContent=tx("Écouter tout l'album");$('filmHint').textContent=tx(film?"Film numérique gratuit.":"Ajoutez et racontez une photo disponible dans cet album pour créer le film.");$('listenHint').textContent=!q?tx("Racontez une photo pour écouter votre album."):!tts?tx("La lecture vocale locale n’est pas disponible sur cet appareil."):"";$('gPlay').hidden=!tts||!alb.recit?.texte||!$('gEdit').hidden};
 if(self.speechSynthesis)tts=locale;cap.tts.then(t=>{if(t)tts=t;voix()});
 const join=(a,b)=>a&&b?a.replace(/\s+$/,'')+' '+b.trim():a||b.trim();
 cap.dictation.then(d=>{
@@ -1426,7 +1427,10 @@ $('ans').addEventListener('input',()=>{base=$('ans').value});
 
 
 // ---------- Vraie voix : enregistrée et gardée sur l'appareil ----------
-let rec=null,clip=null,vk=new Set,lecteur=null;const peutRec=!!(navigator.mediaDevices?.getUserMedia&&self.MediaRecorder);if(!peutRec)$('recBox').hidden=true;
+let rec=null,clip=null,vk=new Set,lecteur=null;
+const localSpeech=()=>{const R=self.SpeechRecognition||self.webkitSpeechRecognition;if(!R)return null;try{const r=new R();if(!('processLocally' in r))return null;r.processLocally=true;r.lang={fr:'fr-BE',en:'en-GB',nl:'nl-BE',es:'es-ES',de:'de-DE',ar:'ar'}[lang];r.continuous=true;r.interimResults=false;return r}catch(e){return null}};
+function startLocalSpeech(r_){const r=localSpeech();if(!r)return;const initial=$('ans').value.trim();r_.recognizer=r;r_.endSpeech=new Promise(ok=>{r.onend=r.onerror=ok});let transcript='';r.onresult=e=>{if(cur!==r_.p)return;for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)transcript=join(transcript,e.results[i][0].transcript);if(transcript)$('ans').value=base=join(initial,transcript)};try{r.start()}catch(e){r_.recognizer=null}}
+async function stopLocalSpeech(r_){if(!r_.recognizer)return;try{r_.recognizer.stop();await Promise.race([r_.endSpeech,new Promise(ok=>setTimeout(ok,800))])}catch(e){}}const peutRec=!!(navigator.mediaDevices?.getUserMedia&&self.MediaRecorder);if(!peutRec)$('recBox').hidden=true;
 disk('readonly',o=>o.getAllKeys()).then(k=>{for(const x of k)if(String(x).startsWith('v-'))vk.add(x.slice(2));if(view==='talk')drawTurns()}).catch(()=>{});
 const gardeVoix=async(id,b)=>{try{await dPut('v-'+id,b);vk.add(id);return true}catch(e){note(tx("L'enregistrement n'a pas pu être gardé sur cet appareil."));return false}};
 function setClip(c){if(clip?.u)URL.revokeObjectURL(clip.u);clip=c;$('recPlay').hidden=!c;if(c){c.u=URL.createObjectURL(c.b);$('recA').src=c.u}else{$('recA').pause();$('recA').removeAttribute('src')}}
@@ -1441,9 +1445,9 @@ async function recStart(t){
   try{localStorage.setItem('tys-micro','1');sessionStorage.removeItem('tys-brouillon')}catch(e){}
   if(rec!==r_||view!=='talk'||cur!==p){st.getTracks().forEach(x=>x.stop());if(rec===r_)rec=null;return}
   const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(x=>MediaRecorder.isTypeSupported(x)),m=new MediaRecorder(st,type?{mimeType:type,audioBitsPerSecond:64000}:{}),C=[],t0=Date.now();
-  m.ondataavailable=e=>e.data.size&&C.push(e.data);r_.m=m;r_.fin=new Promise(ok=>m.onstop=async()=>{st.getTracks().forEach(x=>x.stop());clearInterval(r_.i);rec=null;const b=new Blob(C,{type:(m.mimeType||'audio/webm').split(';')[0]}),d=Math.max(1,Math.round((Date.now()-t0)/1000));
+  m.ondataavailable=e=>e.data.size&&C.push(e.data);r_.m=m;r_.fin=new Promise(ok=>m.onstop=async()=>{await stopLocalSpeech(r_);st.getTracks().forEach(x=>x.stop());clearInterval(r_.i);rec=null;const b=new Blob(C,{type:(m.mimeType||'audio/webm').split(';')[0]}),d=Math.max(1,Math.round((Date.now()-t0)/1000));
     if(b.size>200){if(t){if(await gardeVoix(t.id,b)){t.v=d;ecrisT(p,t)}}else if(cur===p)setClip({b,d,p})}recUI();ok()});
-  m.start(1000);r_.i=setInterval(()=>{const n=Math.round((Date.now()-t0)/1000);r_.n=n;recUI();if(n>=300)recStop()},1000);recUI();
+  m.start(1000);if(!t&&!dict)startLocalSpeech(r_);r_.i=setInterval(()=>{const n=Math.round((Date.now()-t0)/1000);r_.n=n;recUI();if(n>=300)recStop()},1000);recUI();
 }
 function recStop(){const r_=rec;if(!r_)return Promise.resolve();if(!r_.m){rec=null;return Promise.resolve()}if(r_.m.state!=='inactive')r_.m.stop();if(listening&&!r_.t)dict?.stop().catch(()=>{});return r_.fin}
 function recUI(){const on=rec&&!rec.t,n=rec?.n||0;$('recB').textContent=on?`${tx("Arrêter l'enregistrement")} (${Math.floor(n/60)}:${String(n%60).padStart(2,'0')})`:tx('Enregistrer ma voix');$('recB').classList.toggle('on',!!on);if(view==='talk'&&cur&&(!rec||rec.t&&n<2)&&!$('turns').contains(document.activeElement?.closest?.('textarea')))drawTurns()}
@@ -1857,13 +1861,13 @@ $('qGo').onclick=()=>{const n=nomQ();if(!n){$('qMsg').textContent=tx('Remplissez
   const x={id:Q.id,nom:n,naissance:$('qBorn').value.trim(),deces:$('qDead').value.trim(),L:Q.L},m=poser(x);if(m){$('qMsg').textContent=m;return}
   if(Q.de==='pers')openPers(byId(x.id));else{show('fam');$('fMsg').textContent=tx("{0} est dans l'arbre. Touchez son nom pour modifier.",nm(byId(x.id)));$('fMsg').scrollIntoView({block:'center'})}};
 $('qNo').onclick=()=>Q.de==='pers'&&byId(Q.id)?openPers(byId(Q.id)):show('fam');
-function openPers(p){
-  if(!p)return;who=p;show('pers');fillPers()}
+let persOrigin='fam';function openPers(p){
+  if(!p)return;if(who!==p)$('newUni').value='';if(view!=='pers'&&!(view==='tag'&&back==='pers'))persOrigin=view==='tag'?'tag':view==='bar'?'bar':'fam';who=p;show('pers');fillPers()}
 const surname=n=>{const l=String(n||'').trim().split(/\s+/);return l.length>1?l.slice(1).join(' '):''};
 function surnameFor(p){if(!p||p.ami===true||p.nom===VIDE||p.nom==='Moi'||surname(p.nom))return [];return [...new Set(par(p).filter(l=>l.type==='naissance'||l.type==='adoption').map(l=>surname(byId(l.id)?.nom)).filter(Boolean))]}
 function drawSurname(p){const names=surnameFor(p);$('nNomSuggestion').hidden=names.length!==1;if(names.length===1){const n=p.nom+' '+names[0];$('nNomHint').textContent=tx('Nom de famille suggéré, à confirmer : {0}.',n);$('nUseSurname').textContent=tx('Utiliser {0}',n);$('nUseSurname').onclick=()=>{const v=$('nNom').value.trim();if(v!==p.nom||surnameFor(p).length!==1)return;p.nom=n;savePers(p);fillPers()}}}
 function fillPers(){
-  const p=who;$('nH').textContent=nm(p);const F=facesOf(p),mf=mainFace(p);
+  const p=who;$('nH').textContent=nm(p);$('nBack').textContent=$('nBackTop').textContent=tx('Retour');const F=facesOf(p),mf=mainFace(p);
   $('faces').innerHTML=F.map(f=>`<div>${small(p,f,120)}<button data-f="${esc(f.id)}" data-k="portrait" aria-pressed="${f===mf}">${tx("Portrait principal")}</button>${F.length>1&&f!==mf?`<button data-f="${esc(f.id)}" data-k="jeune" aria-pressed="${f.id===p.jeune}">${tx("Portrait de jeunesse")}</button>`:''}</div>`).join('');
   $('nF').textContent=F.length?(F.length>1?tx("Le portrait de jeunesse apparaît en petit à côté du principal."):''):tx("Pas encore de portrait. Ouvrez une photo où cette personne apparaît et touchez son visage.");
   $('nNom').value=nm(p);drawSurname(p);$('nPortrait').disabled=!items.some(src);$('nBorn').value=p.naissance;$('nDead').value=p.deces;$('nErr').textContent='';
@@ -1887,18 +1891,20 @@ function drawLinks(){
   $('nUni').innerHTML=unionsOf(p).map(u=>{const i=esc(u.id),sel=(f,o)=>`<select id="${f}${i}" data-u="${i}" data-f="${f}">${o.map(v=>`<option value="${v}"${u[f]===v?' selected':''}>${tx(v)[0].toUpperCase()+tx(v).slice(1)}</option>`).join('')}</select>`;
     return `<div class="un"><div class="row" style="margin:0 0 10px;justify-content:space-between"><span>${go(other(u,p))}${u.ia?iaT:''}</span>${u.ia?okB('u',u.id):''}<button data-du="${i}">${tx("Enlever")}</button></div><div class="two"><div><label for="type${i}">${tx("Type")}</label>${sel('type',['mariage','union'])}</div><div><label for="debut${i}">${tx("Année de début")}</label><input type="text" id="debut${i}" data-u="${i}" data-f="debut" value="${esc(u.debut)}"></div><div><label for="statut${i}">${tx("Situation")}</label>${sel('statut',['en cours','divorce','séparation'])}</div><div><label for="fin${i}">${tx("Année de fin")}</label><input type="text" id="fin${i}" data-u="${i}" data-f="fin" value="${esc(u.fin)}"></div></div></div>`}).join('');
   $('nKid').innerHTML=kidsOf(p).map(k=>`<div class="ln"><span>${go(k)} ${k.parents.find(l=>l.id===p.id).type==='naissance'?'':tx(TP[k.parents.find(l=>l.id===p.id).type])}${k.parents.find(l=>l.id===p.id).ia?iaT:''}</span>${k.parents.find(l=>l.id===p.id).ia?okB('k',k.id):''}<button data-dk="${esc(k.id)}">${tx("Enlever")}</button></div>`).join('');
-  drawFicheA();$('aPar').innerHTML=opts(q=>canPar(p,q.id));$('aUni').innerHTML=opts(()=>true);$('aKid').innerHTML=opts(q=>canPar(q,p.id));
+  drawFicheA();$('aPar').innerHTML=opts(q=>canPar(p,q.id));$('aUni').innerHTML='<option value="">'+esc(tx('Choisir une personne'))+'</option>'+famille().filter(q=>q!==p&&!unionsOf(p).some(u=>other(u,p)===q)).map(q=>'<option value="'+esc(q.id)+'">'+esc(full(q))+'</option>').join('');$('aKid').innerHTML=opts(q=>canPar(q,p.id));
 }
 const pick=(id,f)=>{const v=$(id).value;if(!v){$(id).focus();return}if(v!=='+'){f(byId(v));return}const q=mk(VIDE,{lien:({aPar:tx('parent de '),aUni:tx('conjoint de '),aKid:tx('enfant de ')})[id]+nm(who)});savePers(q);f(q);openPers(q);$('nNom').select()};
 const addPar=(k,q,t)=>{if(k.parents.filter(l=>l.type===t&&byId(l.id)).length>1){$('nErr').textContent=tx('{0} a déjà deux parents de ce type.',nm(k));return}k.parents.push({id:q.id,type:t});k.manuel=true;savePers(k);drawLinks()};
 $('bPar').onclick=()=>{const t=$('aParT').value;if(par(who).filter(l=>l.type===t).length>1){$('nErr').textContent=tx('{0} a déjà deux parents de ce type.',nm(who));return}pick('aPar',q=>addPar(who,q,t))};
 $('bKid').onclick=()=>pick('aKid',q=>addPar(q,who,$('aKidT').value));
-$('bUni').onclick=()=>pick('aUni',q=>{saveU(mkU(who.id,q.id,{manuel:true}));drawLinks()});
+function addUnion(p,q){if(!p||!q||p===q||unionsOf(p).some(u=>other(u,p)===q))return;saveU(mkU(p.id,q.id,{manuel:true,type:'union'}));drawLinks()}
+$('aUni').onchange=()=>{const q=byId($('aUni').value);if(q)addUnion(who,q)};
+$('bUni').onclick=()=>{const n=$('newUni').value.trim();if(!n){$('newUni').focus();return}const p=who,q=famille().find(x=>key(x.nom)===key(n));if(q===p){$('newUni').focus();return}if(q){$('nErr').textContent=tx('Choisir une personne');$('aUni').focus();return}const v=mk(n);savePers(v);$('newUni').value='';addUnion(p,v)};
 $('pers').addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-dp],[data-du],[data-dk],[data-okp],[data-oku],[data-okk]');if(!b)return;const d=b.dataset;
   if(d.go)return openPers(byId(d.go));const vrai=(k,i)=>{k.parents=k.parents.map(l=>l.id===i?{id:l.id,type:l.type}:l);k.manuel=true;savePers(k)};if(d.okp)vrai(who,d.okp);if(d.okk)vrai(byId(d.okk),who.id);if(d.oku){const u=unions.find(u=>u.id===d.oku);u.ia=false;u.manuel=true;saveU(u)}if(d.dp){who.parents=who.parents.filter(l=>l.id!==d.dp);who.manuel=true;savePers(who)}
   if(d.du){const u=unions.find(u=>u.id===d.du);u.supprime=true;saveU(u)}if(d.dk){const k=byId(d.dk);k.parents=k.parents.filter(l=>l.id!==who.id);k.manuel=true;savePers(k)}drawLinks()});
 $('nUni').onchange=e=>{const u=unions.find(u=>u.id===e.target.dataset.u);if(u){u[e.target.dataset.f]=e.target.value.trim();u.manuel=true;u.ia=false;saveU(u)}};
-$('nBack').onclick=()=>show(who?.ami===true?'bar':'fam');
+$('nBackTop').onclick=$('nBack').onclick=()=>{if(persOrigin==='tag'&&tagP){show('tag');drawTag()}else show(persOrigin==='bar'?'bar':'fam')};
 $('nDel').onclick=()=>{const b=$('nDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent=tx('Confirmer');return}for(const q of kidsOf(who)){q.parents=q.parents.filter(l=>l.id!==who.id);savePers(q)}for(const u of unionsOf(who)){u.supprime=true;saveU(u)}who.supprime=true;who.parents=[];who.faces=[];savePers(who);show('fam')};
 
 // ---------- Poster A1 ----------
@@ -2115,7 +2121,7 @@ async function move(a,shared){
   try{if(!a.saved)await saveAlb(a);if(shared&&a.lieu==='appareil')try{await place(a,'compte',(i,t)=>$('rMsg').textContent=tx("J'envoie la photo {0} sur {1}…",i,t))}catch(e){er=why(e);throw e}n={...a,shared,saved:false,id:newId()};to=root(n); // nouvel identifiant : deux personnes peuvent partager chacune leur premier album
     const D=await lis(a);if(shared){await marque(n,nomM);if(mailM)await metMail(n,mailM)}for(const k of DB_)await each(D[k],async d=>db.doc(to+k+'/'+d.id).set(k==='photos'?await depose(n,d):d));
     if(shared){const u=nar(n,uid);for(const c of D.conflits){const o=c.arch?.ok?.[u];if(o)await mesR(n,'ok-'+c.id).set({id:'ok-'+c.id,ok:c.id,...o})}}
-    const C=await lis(n),nb=x=>x.photos.reduce((s,d)=>s+Object.values(d.rep||{}).filter(t=>t&&!t.x&&t.a).length,0);if(nb(C)<nb(D)||DB_.some(k=>D[k].some(d=>!C[k].some(c=>c.id===d.id))))throw Error('copie');
+    const C=await lis(n),nb=x=>x.photos.reduce((s,d)=>s+Object.values(d.rep||{}).filter(t=>t&&!t.x&&(t.a||t.v)).length,0);if(nb(C)<nb(D)||DB_.some(k=>D[k].some(d=>!C[k].some(c=>c.id===d.id))))throw Error('copie');
     await saveAlb(n);done=true;try{localStorage.setItem('tys-lot-'+n.id,localStorage.getItem('tys-lot-'+a.id)||'[]');localStorage.removeItem('tys-lot-'+a.id)}catch(e){}privs=privs.filter(x=>x.id!==a.id);shares=shares.filter(x=>x.id!==a.id);range(n);mine=n;
     await db.doc(from.slice(0,-1)).delete();for(const k of DB_)await each(D[k],d=>db.doc(from+k+'/'+d.id).delete());if(prot(a)&&uid)await efface(a.id)}
   catch(e){if(!done&&to)try{if(shared&&uid)await efface(n.id);const C=await readAll(to);for(const k of DB_)await each(C[k],d=>db.doc(to+k+'/'+d.id).delete())}catch(x){}
@@ -2290,7 +2296,7 @@ function setLang(x){
   setTimeout(textesL);const avant=tx('Notre famille'),bel=tx('Belgique');lang=x;document.documentElement.lang=x;document.documentElement.dir=x==='ar'?'rtl':'ltr';if(x==='ar'&&!LOCAL&&!$('polAr')){const l=document.createElement('link');l.id='polAr';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;600&display=swap';document.head.append(l)}$('locale').options[0].textContent=tx('Langue');$('locale').value='';for(const o of $('locale').options)if(o.value)o.textContent=o.textContent.replace(/ ✓$/,'')+(o.value===x?' ✓':'');
   for(const[n,k,a,z]of FIXE)if(n.isConnected)n.data=a+tx(k)+z;for(const[e,a,k]of ATTR)e.setAttribute(a,tx(k));
   tts?.stop?.();orig=false;note('');for(const i of['tErr','eErr','nErr','rMsg','restMsg','gMsg','fMsg','pMsg','iMsg','cfM','bMsg','bMsg2','bPMsg'])$(i).textContent='';if(cap.sansDl)$('pMsg').textContent=tx("Le téléchargement n'est pas disponible dans cette fenêtre. Ouvrez l'application dans Chrome.");
-  for(const[i,k]of[['mic','Répondre à voix haute'],['hear','Écouter la question'],['play',"Écouter l'histoire"],['gPlay',"Écouter l'histoire"],['playAll',"Écouter tout l'album"],['copy','Copier'],['rCopy','Copier le lien'],['write',"Écrire l'histoire"],['trAll','Traduire les histoires en français'],['recB','Enregistrer ma voix'],['fFit',treeExpanded?"Masquer l'arbre":"Voir tout l'arbre"],['gFix',$('gEdit').hidden?'Corriger le texte':'Enregistrer']])if(!$(i).disabled||i==='write')$(i).textContent=tx(k);
+  for(const[i,k]of[['mic','Répondre à voix haute'],['play',"Écouter l'histoire"],['gPlay',"Écouter l'histoire"],['playAll',"Écouter tout l'album"],['copy','Copier'],['rCopy','Copier le lien'],['write',"Écrire l'histoire"],['trAll','Traduire les histoires en français'],['recB','Enregistrer ma voix'],['fFit',treeExpanded?"Masquer l'arbre":"Voir tout l'arbre"],['gFix',$('gEdit').hidden?'Corriger le texte':'Enregistrer']])if(!$(i).disabled||i==='write')$(i).textContent=tx(k);
   if($('pTitle').value===avant)$('pTitle').value=tx('Notre famille');
   if(view==='impr')drawImpr();barre();if(view==='choix')drawChoix();if(view==='conf')drawConf();if(view==='bar'){fermeB();$('bFit').textContent=$('barBox').classList.contains('fit')?tx('Agrandir le bar'):tx('Voir tout le bar');drawBar()}if(view==='plus'){drawPlus();if(!$('kBox').hidden)proposer()}if(view==='film')openFilm(F_.p);if(view==='albums')drawAlbums();else if(view==='gere')fillSet();else if(view==='album')drawAlbum();else if(view==='fam')drawFam();else if(view==='pers')fillPers();else if(view==='tag'){if(ring)$('gH').textContent=tx('Ajustez le cercle sur le visage');else drawTag()}
   else if(view==='story'){if($('edit').hidden)fillStory()}else if(view==='talk'){drawTurns();if(!busy()&&!$('ans').value.trim()&&cur.ql!==lang)next()}else if(view==='cond')condBtn();
@@ -2303,7 +2309,8 @@ PLAT?.hot?.snapshot(()=>({alb:alb.id,id:cur?.id,view,draft:$('ans').value}));
 const boot=d=>{if(!d?.id)try{const b=sessionStorage.getItem('tys-brouillon');if(b){d=JSON.parse(b);sessionStorage.removeItem('tys-brouillon')}}catch(e){}if(d?.view==='impr')show('impr');if(d?.id&&(d.view==='talk'||d.view==='story'))pending=d;restore()};
 PLAT?.hot?.ready?PLAT.hot.ready(boot):boot(PLAT?.hot?.data);
 // Dans l'application Android : touche retour, et album reçu d'un autre programme
-if(LOCAL){self.retour=()=>{if(view==='albums')return false;if(view==='album'&&!tri){show('albums');return true;}view==='gere'?show('albums'):view==='pers'?$('nBack').click():view==='tag'?$('gBack').click():show('album');return true};
+if(LOCAL){self.retour=()=>{if(view==='albums')return false;if(view==='talk'&&(clip||rec||$('ans').value.trim())){$('fini').click();return true;}if(view==='album'&&!tri){show('albums');return true;}view==='gere'?show('albums'):view==='pers'?$('nBack').click():view==='tag'?$('gBack').click():show('album');return true};
+if(!APP){try{history.replaceState({tms:true,base:true},'');history.pushState({tms:true},'');addEventListener('popstate',()=>{if(view==='albums')return;history.pushState({tms:true},'');self.retour()})}catch(e){}}
 self.recu=async nom=>{for(let i=0;i<80&&!opened;i++)await new Promise(o=>setTimeout(o,100));try{const x=await fetch('/recu');if(!x.ok)return;show('albums');await restaure(new File([await x.blob()],nom||'album.zip'));}catch(e){note(tx("Ce fichier n'est pas une sauvegarde Tell My Story."))}}}
 cap.db.then(async x=>{
   if(!x){noDb=true;opened=true;note(LOCAL?tx("L'enregistrement a échoué. Gardez cette page ouverte et réessayez."):tx("Votre album ne peut pas être enregistré dans cette fenêtre. Ouvrez l'application sur claude.ai en étant connecté."));return}
